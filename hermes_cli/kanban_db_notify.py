@@ -21,8 +21,6 @@ if TYPE_CHECKING:
     from hermes_cli.kanban_db import Event
 
 
-# Notifier reaction to a terminal event: "notify" = passive adapter.send only
-# (default); "notify+wake" = send AND wake the destination agent; "wake" = wake only.
 from hermes_cli.kanban_constants import NOTIFY_DELIVERY_MODES as _NOTIFY_DELIVERY_MODES
 
 _SCALAR_TYPES = (str, int, float, bool)

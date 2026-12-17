@@ -10,9 +10,7 @@ from __future__ import annotations
 
 import argparse
 
-# Constants only: importing kanban_db here would load SQLite/persistence on every CLI launch.
 from hermes_cli import kanban_constants as kc
-from hermes_cli.kanban_workflow import DEFAULT_STATUSES as VALID_STATUSES
 
 
 def _arg(*flags: str, **kw):
@@ -234,7 +232,7 @@ _SPECS = [
     _cmd("list", [
         _arg("--mine", action="store_true", help="Filter by $HERMES_PROFILE as assignee"),
         _arg("--assignee"),
-        _arg("--status", choices=sorted(VALID_STATUSES)),
+        _arg("--status", choices=sorted(kc.VALID_STATUSES)),
         _arg("--tenant"),
         _arg("--session",
              help="Filter by originating chat/agent session id (set on tasks created from inside an ACP loop)"),

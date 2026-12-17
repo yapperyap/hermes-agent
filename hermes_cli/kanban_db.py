@@ -29,7 +29,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable, Optional
 
-from hermes_cli.kanban_workflow import DEFAULT_STATUSES as VALID_STATUSES
+from hermes_cli.kanban_constants import (
+    DEFAULT_CLAIM_TTL_SECONDS,
+    VALID_BLOCK_KINDS,
+    VALID_INITIAL_STATUSES,
+    VALID_SORT_ORDERS,
+    VALID_STATUSES,
+)
 from hermes_cli.kanban_db_project_link import board_project_link, lookup_project, project_from_source_task
 from tools.toolsets import get_toolset_names
 from utils import unlink_files_older_than
@@ -105,9 +111,6 @@ def _git_out(cwd: Path, *args: str, timeout: int = 30) -> Optional[str]:
 
 
 # --- Constants ---
-
-# Defined in kanban_constants so the CLI parser can read them without this module.
-from hermes_cli.kanban_constants import VALID_BLOCK_KINDS, VALID_INITIAL_STATUSES
 
 # Same-reason block -> unblock -> re-block cycles before routing to ``triage``.
 # Counts unblock recurrences, NOT dispatcher failures (``DEFAULT_FAILURE_LIMIT``).
@@ -274,9 +277,7 @@ def _fire_dispatch_tick_hook(
         _log.debug("kanban dispatch tick hook failed: %s", exc)
 
 
-# Claim window before the next tick reclaims a running task; long workers
-# ``heartbeat_claim`` or raise it via HERMES_KANBAN_CLAIM_TTL_SECONDS.
-from hermes_cli.kanban_constants import DEFAULT_CLAIM_TTL_SECONDS
+# ``DEFAULT_CLAIM_TTL_SECONDS`` is re-exported from ``kanban_constants``.
 
 # A live PID with a heartbeat older than this is wedged and reclaimed anyway
 # (``_touch_activity`` keeps genuinely active workers fresh).
@@ -1361,8 +1362,7 @@ def get_task(conn: sqlite3.Connection, task_id: str) -> Optional[Task]:
     return Task.from_row(row) if row else None
 
 
-# Canonical sort-order mappings for ``hermes kanban list --sort`` (raw SQL after ``ORDER BY``).
-from hermes_cli.kanban_constants import VALID_SORT_ORDERS
+# ``VALID_SORT_ORDERS`` is re-exported from ``kanban_constants``.
 
 
 def list_tasks(
