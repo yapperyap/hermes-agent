@@ -56,6 +56,7 @@ from agent.provider_base import ProviderBase
 #: ``provider`` and ``reasoning_effort`` are core's own per-task override (``agent/subagents/task_model.py``):
 #: the user names a subagent's model the way they would for ``/model``, on any backend.
 RESERVED_TASK_PARAMETERS = frozenset({
+    "account",  # resolved only after the backend has selected the child provider
     "goal", "context", "index", "output_schema", "images", "group", "key", "role", "toolsets",
     "acp_command", "acp_args", "provider", "model", "base_url", "api_key", "api_mode", "reasoning_effort",
 })
