@@ -231,9 +231,7 @@ export interface OAuthPollResponse {
   retryable?: boolean | null
   session_id: string
   status: 'approved' | 'denied' | 'error' | 'expired' | 'pending'
-  /** Approved sign-ins only: a problem to show the user, such as a Codex login
-   *  that repeats an account already in the pool. */
-  warning?: null | string
+  warning?: null | string // Approved sign-in with a warning, e.g. an already linked account.
 }
 
 /** The free tier's apps moving to the account that replaced it
@@ -1795,8 +1793,7 @@ export interface BackendUpdateCheckResponse {
   held?: 'downgrade' | null
   /** Resolved update channel (absent/null on main/branch tracks or older backends). */
   channel?: null | string
-  /** `owner/repo@branch` this check compared; set only when config.yaml names the update source. */
-  source?: null | string
+  source?: null | string // Configured owner/repo@branch compared by this check.
   repository?: null | string
   branch?: null | string
   /** Resolved release version for pinned release channels, e.g. `0.22.0`. */
